@@ -12,7 +12,7 @@
 | M4 | 多路检索 | 先检验可见范围，再融合文本倒排与第二条检索路径。 | `src/trayloop/station_postings/service.py`、`src/trayloop/station_postings/postings.py` | `tests/test_recall.py` |
 | M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。 | `src/trayloop/throughput_features/service.py`、`src/trayloop/throughput_features/features_rules.py` | `tests/test_policy.py` |
 | M6 | 线上事件 | 把停用、授权、观测和预约事件绑定在对象修订与生效时刻上。 | `src/trayloop/sanitation_updates/service.py`、`src/trayloop/sanitation_updates/fold.py` | `tests/test_events.py` |
-| M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/trayloop/transfer_plan/service.py`、`src/trayloop/transfer_plan/present.py` | `tests/test_receipt.py` |
+| M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/trayloop/transfer_plan/service.py`、`src/trayloop/transfer_plan/present.py`、`src/trayloop/transfer_plan/batch.py` | `tests/test_receipt.py`、`tests/test_batch.py` |
 
 ## 运行约束与回归验证
 
@@ -28,5 +28,8 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/trayloop/station_postings/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/trayloop/transfer_plan/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/trayloop/capacity_vintages/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| TRAP-55 | 同批多单争抢同一高产站 | 可接站点少的单先派，并列保持提报顺序；超额单改派或留空 | `src/trayloop/transfer_plan/batch.py` | `tests/test_batch.py::TestBatchAllocation::test_constrained_order_is_placed_before_flexible_one`、`tests/test_batch.py::TestBatchAllocation::test_order_beyond_batch_capacity_is_left_empty` |
+| TRAP-56 | 开批前已停线或检疫到期的站 | 整批不派单并记入批清单 | `src/trayloop/transfer_plan/batch.py` | `tests/test_batch.py::TestBatchAllocation::test_station_halted_before_batch_open_serves_no_order`、`tests/test_batch.py::TestBatchAllocation::test_station_expired_before_batch_open_serves_no_order` |
+| TRAP-57 | 站表回退后重提批量单 | 整批用同一发布版重做稀有词检索和排位 | `src/trayloop/desk.py` | `tests/test_batch.py::TestBatchAllocation::test_batch_reruns_on_restored_edition_after_rollback` |
 
 变动的完整示例在 `sample_data/wash-station-feed.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。

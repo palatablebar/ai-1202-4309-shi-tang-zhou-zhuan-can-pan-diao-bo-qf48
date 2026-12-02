@@ -5,6 +5,7 @@ from .station_postings import service as finder
 from .throughput_features import service as review
 from .sanitation_updates import service as signals
 from .transfer_plan import service as results
+from .transfer_plan import batch as batches
 from .domain import MARKET, FIELD_RULES
 from .primitives import Principal, Problem, RequestFrame, integer, key, moment, record, vector
 from .store import Store
@@ -24,7 +25,7 @@ def publish(conn, message):
     return versions.release(conn,message.get('expected'),payload['rows'],aliases,source,moment(message.get('at')))
 
 
-def calculate(conn, catalog, owner, message):
+def assess(conn, catalog, owner, message):
     identity = f'{owner.market}:{owner.role}:{owner.name}'
     frame = RequestFrame.read(record(message,'query'),owner)
     if frame.follows and owner.name == 'anonymous':
@@ -35,7 +36,19 @@ def calculate(conn, catalog, owner, message):
     rewritten = language.prepare(frame,catalog,incoming)
     eligible = finder.retrieve(rewritten,catalog,frame,market_status)
     choices = review.decide(eligible,market_status,frame,rewritten)
-    return results.issue(conn,replayed,identity,payload_stamp,frame,rewritten,eligible,choices)
+    return batches.Assessed(identity,frame,replayed,payload_stamp,rewritten,eligible,choices)
+
+
+def settle(conn, assessed, choices):
+    original = results.stored(conn,assessed.identity,assessed.frame.request)
+    return results.issue(conn,original,assessed.identity,assessed.stamp,assessed.frame,
+                         assessed.terms,assessed.retrieval,choices)
+
+
+def calculate(conn, catalog, owner, message):
+    assessed = assess(conn,catalog,owner,message)
+    return results.issue(conn,assessed.replayed,assessed.identity,assessed.stamp,assessed.frame,
+                         assessed.terms,assessed.retrieval,assessed.choices)
 
 
 class Desk:
@@ -67,11 +80,24 @@ class Desk:
 
     def lookup_many(self, message, reader):
         queries = vector(message.get('queries'),'queries',24)
-        def batch(conn):
+        def run(conn):
             reading = versions.head(conn)
-            values = [calculate(conn,reading,reader,result) for result in queries]
-            return dict(decisions=values, edition=reading.number)
-        return self.write(batch)
+            assessed = []
+            seen = {}
+            for query in queries:
+                item = assess(conn,reading,reader,query)
+                earlier = seen.setdefault(item.frame.request,item.stamp)
+                if earlier != item.stamp:
+                    raise Problem('REQUEST_ID_CONFLICT','request',409)
+                assessed.append(item)
+            opened = min([moment()]+[item.frame.at for item in assessed])
+            live_open = signals.snapshot(conn,reading,opened)
+            excluded = batches.exclusions(reading,live_open,opened)
+            adjusted, assigned, committed, quantities = batches.spread(assessed,excluded)
+            values = [settle(conn,item,choices) for item,choices in zip(assessed,adjusted)]
+            plan = batches.manifest(opened,reading.number,assessed,adjusted,assigned,committed,quantities,excluded)
+            return dict(decisions=values, edition=reading.number, batch=plan)
+        return self.write(run)
 
     def bootstrap(self, plan):
         with self.store.transaction(write=True) as con:
