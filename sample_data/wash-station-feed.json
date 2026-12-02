@@ -1,0 +1,358 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {
+        "rate": 9999.0,
+        "schema": "wash-v3",
+        "unit": "units_shift"
+      },
+      "event": "service-change",
+      "kind": "reading",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "餐盘 洗消",
+      "term": "配盘子"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "餐盘 洗消 复核",
+      "term": "配盘子"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "一号洗消线复核",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "餐盘",
+          "洗消",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "CAPACITY_PREDICTED"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "一号洗消线",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "备用餐盘洗消台按每分钟托盘记录负荷，交接队列占用先进先出。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 80,
+          "inspection_until": 1796178600,
+          "minutes": 40,
+          "queue": 20,
+          "rate": 3.0,
+          "ready": 16,
+          "unit": "trays_min"
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "二号洗消线",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "一号洗消线待生效",
+        "market": "canteen",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "备用餐盘洗消台按每分钟托盘记录负荷，交接队列占用先进先出。",
+        "closes": 1796176740,
+        "fields": {
+          "fallback": 80,
+          "inspection_until": 1796178600,
+          "minutes": 40,
+          "queue": 20,
+          "rate": 3.0,
+          "ready": 16,
+          "unit": "trays_min"
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "二号洗消线旧档",
+        "market": "canteen",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 80,
+          "inspection_until": 1796178600,
+          "minutes": 40,
+          "queue": 20,
+          "rate": 3.0,
+          "ready": 16,
+          "unit": "trays_min"
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "一号洗消线",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "一号洗消线",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "餐盘交接按每小时清洗件数折算，洗消完成的待发件可直接拨给南侧餐厅。",
+        "closes": 1796205600,
+        "fields": {
+          "fallback": 60,
+          "inspection_until": 1796178600,
+          "minutes": 42,
+          "queue": 30,
+          "rate": 350.0,
+          "ready": 35,
+          "unit": "pieces_hour"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "canteen",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "餐盘",
+          "洗消"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "consistent_schema": "wash-v2",
+      "minimum_time": 12,
+      "needed": 130,
+      "reading_age": 600
+    },
+    "limit": 6,
+    "query": "调 配盘子",
+    "request": "replay-normal"
+  }
+}

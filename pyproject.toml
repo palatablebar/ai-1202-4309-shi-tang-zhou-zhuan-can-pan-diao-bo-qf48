@@ -1,0 +1,10 @@
+[project]
+name = "trayloop"
+version = "0.1.0"
+description = "食堂周转餐盘调拨"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

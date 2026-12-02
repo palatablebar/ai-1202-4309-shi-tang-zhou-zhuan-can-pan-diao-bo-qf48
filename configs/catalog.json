@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "fallback": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "inspection_until": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "minutes": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "queue": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "rate": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "ready": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "unit": {
+      "kind": "text"
+    }
+  },
+  "market": "canteen",
+  "title": "食堂周转餐盘调拨"
+}
